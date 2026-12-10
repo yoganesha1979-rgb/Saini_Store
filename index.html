@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Saini Store – Grosir HP Second Original &amp; New Resmi</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --cd: rgba(255, 255, 255, .04);
+      --ln: rgba(255, 255, 255, .12);
+      --mu: #a3a3a3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg) radial-gradient(900px 500px at 50% -100px, #2b2b2b, transparent);
+      color: #fff;
+      font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    header {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: rgba(5, 5, 5, .85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--ln);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 1px; font-size: 15px; }
+    .brand-badge {
+      width: 40px; height: 40px; border-radius: 50%; overflow: hidden;
+      border: 1px solid var(--ln); flex-shrink: 0;
+    }
+    .brand-badge img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .brand small { display: block; font-size: 9px; color: var(--mu); letter-spacing: 2.5px; }
+    .mb {
+      background: var(--cd); border: 1px solid var(--ln); color: #fff;
+      border-radius: 12px; width: 42px; height: 42px; font-size: 18px; cursor: pointer;
+    }
+    nav {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      background: #090909; padding: 6px 18px 14px; border-bottom: 1px solid var(--ln);
+    }
+    nav.o { display: block; }
+    nav a { display: block; padding: 14px 0; border-bottom: 1px solid var(--ln); font-weight: 600; }
+
+    section { padding: 56px 18px; max-width: 820px; margin: auto; }
+    .hero { text-align: center; padding-top: 38px; position: relative; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: linear-gradient(var(--ln) 1px, transparent 1px), linear-gradient(90deg, var(--ln) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: radial-gradient(circle at 50% 30%, #000, transparent 72%);
+      mask-image: radial-gradient(circle at 50% 30%, #000, transparent 72%);
+      opacity: .45; z-index: -1;
+    }
+    .hero-mark {
+      width: 112px; height: 112px; border-radius: 50%; margin: 0 auto 20px; overflow: hidden;
+      box-shadow: 0 0 0 1px #fff4, 0 0 0 10px #ffffff0d, 0 0 70px #ffffff24;
+      animation: fl 5s ease-in-out infinite;
+    }
+    .hero-mark img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    @keyframes fl { 50% { transform: translateY(-7px); } }
+    .tag {
+      display: inline-block; border: 1px solid var(--ln); background: var(--cd);
+      border-radius: 99px; padding: 7px 16px; font-size: 11px; color: #ddd;
+      letter-spacing: 1.8px; text-transform: uppercase;
+    }
+    h1 {
+      font-size: 34px; line-height: 1.12; margin: 18px 0 14px; font-weight: 900; letter-spacing: -1px;
+      background: linear-gradient(180deg, #fff, #969696);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p { color: var(--mu); max-width: 620px; margin: auto; }
+    .cta-note {
+      margin-top: 16px; padding: 12px 16px; border-radius: 14px;
+      background: rgba(34, 197, 94, .08); border: 1px solid rgba(34, 197, 94, .28);
+      color: #dcfce7; font-size: 14px;
+    }
+    .btns { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+    .btn {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      padding: 15px 20px; border-radius: 16px; font-weight: 700; border: 1px solid #fff; cursor: pointer;
+    }
+    .w { background: #fff; color: #000; box-shadow: 0 8px 30px #ffffff26; }
+    .g { background: var(--cd); color: #fff; border-color: var(--ln); }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 32px; }
+    .stats div {
+      background: var(--cd); border: 1px solid var(--ln); border-radius: 16px;
+      padding: 16px 6px; backdrop-filter: blur(8px);
+    }
+    .stats b { display: block; font-size: 20px; }
+    .stats span { font-size: 11px; color: var(--mu); }
+
+    .mq {
+      border-block: 1px solid var(--ln); overflow: hidden; white-space: nowrap;
+      padding: 13px 0; background: #fff; color: #000; font-weight: 800; letter-spacing: 2.5px; font-size: 12px;
+    }
+    .mq div { display: inline-block; animation: mq 24s linear infinite; }
+    @keyframes mq { to { transform: translateX(-50%); } }
+
+    .ey { font-size: 11px; letter-spacing: 3.5px; color: var(--mu); text-transform: uppercase; }
+    h2 { font-size: 28px; font-weight: 900; letter-spacing: -.7px; margin: 6px 0; }
+    .sub { color: var(--mu); margin-bottom: 20px; }
+
+    .grid { display: grid; gap: 14px; }
+    .g2 { grid-template-columns: 1fr; }
+    .cd {
+      background: var(--cd); border: 1px solid var(--ln); border-radius: 20px;
+      padding: 18px; backdrop-filter: blur(8px);
+    }
+    .cd h3 { font-size: 17px; margin-bottom: 4px; }
+    .cd p { color: var(--mu); font-size: 14px; }
+    .ic { font-size: 24px; margin-bottom: 8px; }
+    .bd { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .bd span {
+      border: 1px solid var(--ln); background: #0d0d0d; border-radius: 99px;
+      padding: 4px 11px; font-size: 12px; font-weight: 600; color: #e5e5e5;
+    }
+
+    .search-box { margin-bottom: 16px; }
+    .search-input {
+      width: 100%; padding: 14px 16px; border-radius: 14px;
+      border: 1px solid var(--ln); background: #0c0c0c; color: #fff; font-size: 15px;
+      outline: none;
+    }
+    .search-input:focus { border-color: #fff; }
+
+    .cab .t { display: flex; gap: 12px; align-items: flex-start; }
+    .n {
+      min-width: 36px; height: 36px; border-radius: 50%; background: #fff; color: #000;
+      font-weight: 900; display: grid; place-items: center; font-size: 14px;
+    }
+    .cab .a { color: var(--mu); font-size: 14px; margin-top: 3px; }
+    .row { display: flex; gap: 8px; margin-top: 14px; }
+    .row a {
+      flex: 1; text-align: center; padding: 12px; border-radius: 12px;
+      font-size: 14px; font-weight: 700; border: 1px solid var(--ln); background: #0e0e0e;
+    }
+    .row a:last-child { background: #fff; color: #000; border-color: #fff; }
+
+    .stp { counter-reset: s; }
+    .stp .cd { display: flex; gap: 14px; align-items: flex-start; }
+    .stp .cd::before {
+      counter-increment: s; content: counter(s); min-width: 36px; height: 36px;
+      border-radius: 50%; background: #fff; color: #000; font-weight: 900;
+      display: grid; place-items: center;
+    }
+
+    .pay { border: 1px dashed rgba(255, 255, 255, .45); text-align: center; }
+    .pay b { font-size: 24px; letter-spacing: 2.5px; display: block; margin: 6px 0; }
+
+    footer {
+      text-align: center; padding: 38px 18px; border-top: 1px solid var(--ln);
+      color: var(--mu); font-size: 13px;
+    }
+
+    .bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      display: flex; gap: 10px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: rgba(5, 5, 5, .88); backdrop-filter: blur(16px); border-top: 1px solid var(--ln);
+    }
+    .bar a {
+      flex: 1; text-align: center; padding: 13px; border-radius: 14px;
+      font-weight: 700; border: 1px solid var(--ln); background: #101010;
+    }
+    .bar a:first-child { background: #fff; color: #000; border-color: #fff; }
+
+    .rv { opacity: 0; transform: translateY(20px); transition: .65s ease; }
+    .rv.in { opacity: 1; transform: none; }
+
+    @media (min-width: 700px) {
+      .g2 { grid-template-columns: repeat(2, 1fr); }
+      .g3 { grid-template-columns: repeat(3, 1fr); }
+      .btns { flex-direction: row; justify-content: center; }
+      .btn { padding: 15px 28px; }
+      h1 { font-size: 46px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#top" class="brand">
+      <div class="brand-badge">
+        <img src="logosaini.jpeg" alt="Logo Saini Store">
+      </div>
+      <span>SAINI STORE<small>10 CABANG</small></span>
+    </a>
+    <button class="mb" id="mb" aria-label="Menu">☰</button>
+    <nav id="nv">
+      <a href="#produk">Yang Kami Jual</a>
+      <a href="#layanan">Keunggulan</a>
+      <a href="#cabang">10 Cabang &amp; WA</a>
+      <a href="#cara">Cara Order</a>
+      <a href="#kontak">Rekening &amp; Kontak</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-mark">
+      <img src="logosaini.jpeg" alt="Logo Saini Store">
+    </div>
+    <span class="tag">Grosir HP · Second Original &amp; New Resmi</span>
+    <h1>Cari HP Berkualitas &amp; Harga Pas? Langsung ke Saini Store!</h1>
+    <p>Tersedia HP second original tercek, unit baru bergaransi resmi Indonesia, serta layanan tukar tambah aman di 10 cabang.</p>
+    <div class="cta-note">
+      Masih bingung pilih tipe sesuai budget atau mau cek stok hari ini? <strong>Pilih cabang terdekat dan konsultasi langsung dengan admin kami via WhatsApp!</strong>
+    </div>
+    <div class="btns">
+      <a class="btn w" href="#cabang">💬 Konsultasi WA Admin Cabang</a>
+      <a class="btn g" href="#produk">📱 Lihat Pilihan Produk</a>
+    </div>
+    <div class="stats">
+      <div><b>74,9 RB+</b><span>Pengikut IG</span></div>
+      <div><b>7.600+</b><span>Postingan</span></div>
+      <div><b>10</b><span>Cabang Aktif</span></div>
+    </div>
+  </section>
+
+  <div class="mq">
+    <div>
+      GROSIR HP SECOND ORIGINAL ✦ NEW RESMI INDONESIA ✦ TUKAR TAMBAH AMAN ✦ KONSULTASI GRATIS PER CABANG ✦ GROSIR HP SECOND ORIGINAL ✦ NEW RESMI INDONESIA ✦ TUKAR TAMBAH AMAN ✦
+    </div>
+  </div>
+
+  <section id="produk" class="rv">
+    <div class="ey">Katalog Pilihan</div>
+    <h2>Yang Kami Jual</h2>
+    <p class="sub">Pilihan lengkap mulai dari unit segel resmi hingga second original terawat.</p>
+    <div class="grid g2">
+      <div class="cd"><div class="ic">📱</div><h3>iPhone Segel Resmi</h3><p>Unit baru resmi Indonesia, garansi resmi, pilihan seri dan kapasitas beragam.</p></div>
+      <div class="cd"><div class="ic">📲</div><h3>iPhone Second Original</h3><p>Unit original pilihan yang sudah melalui pengecekan menyeluruh sebelum dijual.</p></div>
+      <div class="cd">
+        <div class="ic">🤖</div><h3>HP Android</h3>
+        <p>Tersedia unit baru maupun second untuk harian, kerja, dan gaming.</p>
+        <div class="bd"><span>Samsung</span><span>Poco</span><span>Infinix</span><span>Tecno</span><span>itel</span></div>
+      </div>
+      <div class="cd">
+        <div class="ic">📟</div><h3>Tablet</h3>
+        <p>Cocok untuk belajar, kerja, dan hiburan keluarga.</p>
+        <div class="bd"><span>iPad</span><span>Vpad</span><span>Redmi Pad</span><span>Visatab</span></div>
+      </div>
+      <div class="cd">
+        <div class="ic">💻</div><h3>Laptop</h3>
+        <p>Pilihan laptop untuk produktivitas harian.</p>
+        <div class="bd"><span>MacBook Neo</span></div>
+      </div>
+      <div class="cd"><div class="ic">🔁</div><h3>Tukar Tambah</h3><p>Upgrade HP lama Anda dengan proses jelas dan selisih harga bersahabat.</p></div>
+    </div>
+    <a class="btn w" style="margin-top:18px" href="#cabang">💬 Tanya Stok &amp; Harga ke Admin Cabang</a>
+  </section>
+
+  <section id="layanan" class="rv">
+    <div class="ey">Kenapa Pilih Kami</div>
+    <h2>Keunggulan Saini Store</h2>
+    <p class="sub">Belanja lebih tenang dengan pelayanan ramah di setiap cabang.</p>
+    <div class="grid g2" id="lay"></div>
+  </section>
+
+  <section id="cabang" class="rv">
+    <div class="ey">Konsultasi Langsung</div>
+    <h2>Pilih Cabang Saini Store</h2>
+    <p class="sub">Klik <strong>Chat Admin</strong> pada cabang pilihan Anda untuk cek stok, tanya harga, atau konsultasi tukar tambah.</p>
+    <div class="search-box">
+      <input type="search" id="cariCabang" class="search-input" placeholder="Cari nama cabang atau kota (contoh: Batoh, Lhokseumawe, Medan)...">
+    </div>
+    <div class="grid" id="cb"></div>
+  </section>
+
+  <section id="cara" class="rv">
+    <div class="ey">Langkah Mudah</div>
+    <h2>Cara Order &amp; Konsultasi</h2>
+    <p class="sub">Cepat, jelas, dan bisa disesuaikan dengan kebutuhan Anda.</p>
+    <div class="grid stp">
+      <div class="cd"><div><h3>Pilih Cabang &amp; Chat Admin</h3><p>Klik tombol Chat Admin pada cabang terdekat lalu sebutkan tipe HP atau budget Anda.</p></div></div>
+      <div class="cd"><div><h3>Cek Stok, Kondisi &amp; Harga</h3><p>Admin menginformasikan ketersediaan unit, detail kondisi, serta opsi tukar tambah.</p></div></div>
+      <div class="cd"><div><h3>Kunjungi Cabang atau Kirim</h3><p>Datang langsung ke cabang untuk cek unit atau atur pengiriman sesuai kesepakatan.</p></div></div>
+    </div>
+  </section>
+
+  <section id="kontak" class="rv">
+    <div class="ey">Keamanan Transaksi</div>
+    <h2>Rekening Resmi &amp; Kontak</h2>
+    <p class="sub">Pastikan pembayaran hanya ke rekening resmi yang tertera di bawah ini.</p>
+    <div class="cd pay">
+      <p>Atas Nama Rekening Resmi</p>
+      <b>A/N:HUSAINI</b>
+      <b>BANK MANDIRI:1090014701627</b>
+      <p>Selalu konfirmasi nomor rekening dan detail transaksi kepada Admin sebelum transfer.</p>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <a class="cd" href="https://wa.me/6282275072656?text=Halo%20Admin%20Saini%20Store%2C%20saya%20ingin%20konsultasi" target="_blank" rel="noopener">
+        <div class="ic">💬</div><h3>WhatsApp Utama</h3><p>0822 7507 2656</p>
+      </a>
+      <a class="cd" href="https://instagram.com/saini_batoh" target="_blank" rel="noopener">
+        <div class="ic">📸</div><h3>Instagram</h3><p>@saini_batoh</p>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong style="color:#fff">SAINI STORE</strong><br>Grosir HP Second Original &amp; New Resmi Indonesia · 10 Cabang</p>
+    <p style="margin-top:8px">© 2026 Saini Store</p>
+  </footer>
+
+  <div class="bar">
+    <a href="#cabang">💬 Chat Admin Cabang</a>
+    <a href="#produk">📱 Produk</a>
+  </div>
+
+  <script>
+    var DEFAULT_WA = "6282275072656";
+    var $ = function(id) { return document.getElementById(id); };
+
+    function normalizeWa(num) {
+      var clean = String(num || DEFAULT_WA).replace(/\D/g, "");
+      if (!clean) return DEFAULT_WA;
+      if (clean.indexOf("0") === 0) return "62" + clean.slice(1);
+      return clean;
+    }
+
+    function formatWaDisplay(num) {
+      var norm = normalizeWa(num);
+      if (norm.indexOf("62") === 0) return "0" + norm.slice(2);
+      return norm;
+    }
+
+    function buildWaLink(waNumber, text) {
+      var norm = normalizeWa(waNumber);
+      return "https://wa.me/" + norm + "?text=" + encodeURIComponent(text);
+    }
+
+    function buildMapsLink(c) {
+      if (c.maps && c.maps.trim()) return c.maps.trim();
+      var query = c.mapsQuery ? c.mapsQuery : ("Saini Store " + c.nama);
+      return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+    }
+
+    var lay = [
+      ["🛡️", "Unit Original & Resmi", "Tersedia HP second original tercek dan unit baru bergaransi resmi Indonesia."],
+      ["🔁", "Tukar Tambah Mudah", "Tukar unit lama Anda dengan pilihan HP lain secara transparan dan hemat."],
+      ["📦", "Melayani Grosir & Reseller", "Tersedia penawaran khusus untuk pembelian partai atau kebutuhan usaha."],
+      ["💬", "Konsultasi Ramah & Cepat", "Admin tiap cabang siap bantu rekomendasikan unit sesuai kebutuhan dan budget."]
+    ];
+    $("lay").innerHTML = lay.map(function(l) {
+      return '<div class="cd"><div class="ic">' + l[0] + '</div><h3>' + l[1] + '</h3><p>' + l[2] + '</p></div>';
+    }).join("");
+
+    // DATA 10 CABANG SAINI STORE
+    // Tip: Isi properti `maps` dengan link "Bagikan / Share" langsung dari Google Maps agar pin 100% akurat
+    var cb = [
+      {
+        nama: "Pusat Batoh (Banda Aceh)",
+        alamat: "Jl. T. Muhammad Hasan Batoh, Samping Kazem Production, Banda Aceh",
+        jam: "Setiap hari",
+        wa: "082275072656",
+        mapsQuery: "Saini Store Batoh Banda Aceh",
+        maps: ""
+      },
+      {
+        nama: "Jeulingke (Banda Aceh)",
+        alamat: "Jl. T. Nyak Arief, Jeulingke, Kec. Syiah Kuala, Kota Banda Aceh",
+        jam: "Setiap hari",
+        wa: "085282145535",
+        mapsQuery: "Saini Store Jeulingke Banda Aceh",
+        maps: ""
+      },
+      {
+        nama: "Lhokseumawe",
+        alamat: "Jl. Medan–Banda Aceh, Keude Cunda, Kec. Muara Dua, Kota Lhokseumawe",
+        jam: "Setiap hari",
+        wa: "089505890968",
+        mapsQuery: "Saini Store Lhokseumawe",
+        maps: ""
+      },
+      {
+        nama: "Sigli",
+        alamat: "Jl. Prof. A. Majid Ibrahim, Kota Sigli",
+        jam: "Setiap hari",
+        wa: "082260775925",
+        mapsQuery: "Saini Store Sigli",
+        maps: ""
+      },
+      {
+        nama: "Meulaboh",
+        alamat: "Jl. T. Iskandar, Deretan Kantor DPRK Meulaboh",
+        jam: "Setiap hari",
+        wa: "082185469569",
+        mapsQuery: "Saini Store Meulaboh",
+        maps: ""
+      },
+      {
+        nama: "Abdya",
+        alamat: "Jl. Iskandar Muda, Deretan Kantor Telkom Abdya",
+        jam: "Setiap hari",
+        wa: "085381750743",
+        mapsQuery: "Saini Store Abdya Blangpidie",
+        maps: ""
+      },
+      {
+        nama: "Takengon",
+        alamat: "Jl. Lebe Kader, Simpang Empat, Kec. Bebesen, Takengon",
+        jam: "Setiap hari",
+        wa: "085394694224",
+        mapsQuery: "Saini Store Takengon",
+        maps: ""
+      },
+      {
+        nama: "Langsa",
+        alamat: "Jl. Ahmad Yani, Kota Langsa",
+        jam: "Setiap hari",
+        wa: "081313166508",
+        mapsQuery: "Saini Store Langsa",
+        maps: ""
+      },
+      {
+        nama: "Bireuen",
+        alamat: "Jl. Elak Reuleut, Kota Juang, Bireuen",
+        jam: "Setiap hari",
+        wa: "085385167231",
+        mapsQuery: "Saini Store Bireuen",
+        maps: ""
+      },
+      {
+        nama: "Medan",
+        alamat: "Jl. Arief Rahman Hakim, Ps. Merah Tim., Kec. Medan Area, Kota Medan",
+        jam: "Setiap hari",
+        wa: "08217998997",
+        mapsQuery: "Saini Store Medan Jl. Arief Rahman Hakim",
+        maps: ""
+      }
+    ];
+
+    function renderCabang(keyword) {
+      var q = (keyword || "").trim().toLowerCase();
+      var list = cb.map(function(item, idx) {
+        return { data: item, nomor: idx + 1 };
+      }).filter(function(entry) {
+        if (!q) return true;
+        return entry.data.nama.toLowerCase().indexOf(q) !== -1 || entry.data.alamat.toLowerCase().indexOf(q) !== -1;
+      });
+
+      if (!list.length) {
+        $("cb").innerHTML = '<div class="cd"><p>Cabang dengan kata kunci tersebut tidak ditemukan. Coba cari nama kota atau area lain.</p></div>';
+        return;
+      }
+
+      $("cb").innerHTML = list.map(function(entry) {
+        var c = entry.data;
+        var pesan = "Halo Admin Saini Store " + c.nama + ", saya ingin konsultasi stok/harga HP.";
+        var mapsUrl = buildMapsLink(c);
+        return (
+          '<div class="cd cab">' +
+            '<div class="t">' +
+              '<div class="n">' + entry.nomor + '</div>' +
+              '<div>' +
+                '<h3>Saini Store ' + c.nama + '</h3>' +
+                '<p class="a">' + c.alamat + '</p>' +
+                '<p class="a">🕒 ' + c.jam + ' · Admin WA: <strong style="color:#fff">' + formatWaDisplay(c.wa) + '</strong></p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="row">' +
+              '<a href="' + mapsUrl + '" target="_blank" rel="noopener">🗺️ Maps</a>' +
+              '<a href="' + buildWaLink(c.wa, pesan) + '" target="_blank" rel="noopener">💬 Chat Admin</a>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    renderCabang("");
+    $("cariCabang").addEventListener("input", function(e) {
+      renderCabang(e.target.value);
+    });
+
+    var nv = $("nv");
+    $("mb").onclick = function() { nv.classList.toggle("o"); };
+    nv.onclick = function() { nv.classList.remove("o"); };
+
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) entry.target.classList.add("in");
+      });
+    }, { threshold: .08 });
+    document.querySelectorAll(".rv").forEach(function(el) { io.observe(el); });
+  </script>
+</body>
+</html>
